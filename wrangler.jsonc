@@ -1,0 +1,14 @@
+// Cloudflare Workers static assets. No Worker script: dist/ is served as-is.
+// Workers Builds runs `bun install && bun run build`, then `npx wrangler deploy`, on every push to main.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "garden-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Unknown paths get dist/404.html with HTTP 404 (not the home page with 200).
+    "not_found_handling": "404-page",
+    // /journal is served directly; /journal/ redirects to it. Matches the sitemap, canonicals and links.
+    "html_handling": "drop-trailing-slash"
+  }
+}
