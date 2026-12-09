@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 // The public URL lives here and only here; pages read it as Astro.site (canonical links, feed, sitemap).
 // PUBLIC_URL is the committed config value. SITE_URL in the environment overrides it (scratch builds, tests).
 // There is deliberately no fallback: a build with neither fails, rather than publishing someone else's URL.
-const PUBLIC_URL = '';
+const PUBLIC_URL = 'https://garden-site.rambjorg-rdd.workers.dev';
 const SITE_URL = process.env.SITE_URL || PUBLIC_URL;
 if (!/^https?:\/\/[^/]+/.test(SITE_URL)) {
   throw new Error(
