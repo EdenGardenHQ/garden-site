@@ -1,0 +1,21 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getEntries, isoDay, type Entry } from '../../lib/journal';
+
+export async function getStaticPaths() {
+  const entries = await getEntries();
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props as { entry: Entry };
+const { Content } = await render(entry);
+---
+<Base title={entry.data.title} description={entry.data.summary}>
+  <article>
+    <h1 class="mb-1">{entry.data.title}</h1>
+    <p class="text-sm text-stone-500"><time datetime={isoDay(entry.data.date)}>{isoDay(entry.data.date)}</time></p>
+    <Content />
+  </article>
+  <p class="mt-10 text-sm"><a href="/journal">← All entries</a></p>
+</Base>

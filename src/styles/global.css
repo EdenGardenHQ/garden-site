@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-serif: ui-serif, Georgia, serif;
+}
+
+@layer base {
+  html { @apply bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-200; }
+  a { @apply underline decoration-stone-400 underline-offset-2 hover:decoration-stone-900 dark:hover:decoration-stone-100; }
+  h1 { @apply font-serif text-3xl mb-6; }
+  h2 { @apply font-serif text-xl mt-10 mb-3; }
+  p, ul, ol { @apply mb-4 leading-relaxed; }
+  ul { @apply list-disc pl-6; }
+  ol { @apply list-decimal pl-6; }
+  code { @apply text-sm bg-stone-200/60 dark:bg-stone-800 px-1 rounded; }
+}
