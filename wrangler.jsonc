@@ -4,6 +4,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "garden-site",
   "compatibility_date": "2026-12-01",
+  // The public address (OptimAI, 2026-12-16). The zone is in the same Cloudflare account; deploy attaches it.
+  "routes": [{ "pattern": "edengarden.dev", "custom_domain": true }],
   "assets": {
     "directory": "./dist",
     // Unknown paths get dist/404.html with HTTP 404 (not the home page with 200).
