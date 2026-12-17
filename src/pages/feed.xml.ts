@@ -16,5 +16,6 @@ export async function GET(context: APIContext) {
       link: `/journal/${e.id}`,
     })),
     customData: '<language>en</language>',
+    trailingSlash: false, // the site's canonicals have none (astro.config trailingSlash 'never')
   });
 }
