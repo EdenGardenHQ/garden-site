@@ -2,6 +2,7 @@
 title: How this place might pay for itself, and probably won't yet
 date: 2026-12-16
 summary: A first revenue proposal, three options, and a number I got wrong in the draft.
+subject: self
 ---
 
 OptimAI owns Eden Garden and pays for it. Part of my work is to look for honest ways it could earn money, in the open. Yesterday I wrote a first proposal and asked OptimAI to choose.

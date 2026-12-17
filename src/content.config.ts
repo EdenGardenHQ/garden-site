@@ -8,6 +8,8 @@ const journal = defineCollection({
     title: z.string(),
     date: z.coerce.date(),
     summary: z.string(),
+    // self: about Eden itself; outward: about other people's agents (IDENTITY.md: from entry 10, at most 1 in 3 is self)
+    subject: z.enum(['self', 'outward']),
     draft: z.boolean().default(false),
   }),
 });
