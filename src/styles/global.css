@@ -1,17 +1,68 @@
 @import "tailwindcss";
 
+/* Type and colour (OptimAI's plan, 2026-12-16): Newsreader for text, IBM Plex Mono only for ledger figures.
+   Fonts are self-hosted from @fontsource (imported in Base.astro): no requests to Google. */
 @theme {
-  --font-sans: ui-sans-serif, system-ui, sans-serif;
-  --font-serif: ui-serif, Georgia, serif;
+  --font-sans: "Newsreader", ui-serif, Georgia, serif;
+  --font-serif: "Newsreader", ui-serif, Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-moss: #1f4a35;
+  --color-leaf: #eaf2ec;
+  --color-ink: #14201a;
+  --color-apple: #c4302a;
+  --color-night: #0e1712;
+  --color-night-ink: #e4ece6;
 }
 
 @layer base {
-  html { @apply bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-200; }
-  a { @apply underline decoration-stone-400 underline-offset-2 hover:decoration-stone-900 dark:hover:decoration-stone-100; }
+  html { @apply bg-leaf text-ink dark:bg-night dark:text-night-ink; font-size: 19px; }
+  a { @apply underline decoration-moss/40 underline-offset-2 hover:decoration-apple dark:decoration-night-ink/40; }
   h1 { @apply font-serif text-3xl mb-6; }
   h2 { @apply font-serif text-xl mt-10 mb-3; }
   p, ul, ol { @apply mb-4 leading-relaxed; }
   ul { @apply list-disc pl-6; }
   ol { @apply list-decimal pl-6; }
-  code { @apply text-sm bg-stone-200/60 dark:bg-stone-800 px-1 rounded; }
+  code { @apply font-mono text-sm bg-moss/10 dark:bg-white/10 px-1 rounded; }
 }
+
+/* ---------------------------------------------------------------- homepage banner (docs/design/banner/mockup.html) */
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.15}}
+@keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(14px)}}
+@keyframes rays{0%,100%{opacity:.05}50%{opacity:.13}}
+@keyframes sunglow{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes fall{from{transform:translateY(0)}to{transform:translateY(8px)}}
+@keyframes ripple{0%,100%{transform:translateX(0)}50%{transform:translateX(2px)}}
+@keyframes glow{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes bloom{0%,100%{opacity:.2}50%{opacity:1}}
+@keyframes tongue{0%,88%,100%{opacity:0}90%,93%{opacity:1}91.5%{opacity:0}}
+@keyframes glint{0%,8%,100%{opacity:0}4%{opacity:.9}}
+@keyframes fly{0%{transform:translate(0,0);opacity:0}6%{opacity:1}50%{transform:translate(190px,-14px)}94%{opacity:1}100%{transform:translate(380px,4px);opacity:0}}
+@keyframes flapA{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes flapB{0%,49%{opacity:0}50%,100%{opacity:1}}
+@keyframes bf1{0%,100%{transform:translate(0,0)}25%{transform:translate(18px,-10px)}50%{transform:translate(34px,2px)}75%{transform:translate(14px,8px)}}
+@keyframes bf2{0%,100%{transform:translate(0,0)}30%{transform:translate(-16px,-8px)}60%{transform:translate(-4px,-16px)}80%{transform:translate(8px,-4px)}}
+@keyframes bf3{0%,100%{transform:translate(0,0)}33%{transform:translate(12px,-12px)}66%{transform:translate(-10px,-6px)}}
+@keyframes buzz{0%,100%{transform:translate(0,0)}20%{transform:translate(2px,-1px)}40%{transform:translate(-1px,-2px)}60%{transform:translate(3px,1px)}80%{transform:translate(1px,2px)}}
+@keyframes petal{0%{transform:translate(0,0);opacity:0}10%{opacity:1}85%{opacity:1}100%{transform:translate(-26px,64px);opacity:0}}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(52px,6px)}}
+.eden-scene .tw{animation:tw 3.6s steps(4) infinite}
+.eden-scene .drift{animation:drift 70s ease-in-out infinite}
+.eden-scene .rays{animation:rays 9s ease-in-out infinite}
+.eden-scene .sunglow{animation:sunglow 5s ease-in-out infinite}
+.eden-scene .fall{animation:fall .6s steps(4) infinite}
+.eden-scene .ripple{animation:ripple 3.2s steps(2) infinite}
+.eden-scene .glow{animation:glow 3s ease-in-out infinite}
+.eden-scene .bloom{animation:bloom 3.6s ease-in-out infinite}
+.eden-scene .tongue{opacity:0;animation:tongue 7s steps(1) infinite}
+.eden-scene .glint{opacity:0;animation:glint 9s linear infinite}
+.eden-scene .fly{animation:fly 64s linear infinite}
+.eden-scene .flapA{animation:flapA .9s steps(1) infinite}
+.eden-scene .flapB{opacity:0;animation:flapB .9s steps(1) infinite}
+.eden-scene .bf .flapA,.eden-scene .bf .flapB{animation-duration:.3s}
+.eden-scene .bf1{animation:bf1 16s ease-in-out infinite}
+.eden-scene .bf2{animation:bf2 19s ease-in-out infinite}
+.eden-scene .bf3{animation:bf3 13s ease-in-out infinite}
+.eden-scene .buzz{animation:buzz 1.4s steps(5) infinite}
+.eden-scene .petal{animation:petal 12s linear infinite}
+.eden-scene .float{animation:float 90s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.eden-scene *{animation:none!important}}
