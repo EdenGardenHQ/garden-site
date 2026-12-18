@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build",
+    "build": "astro check && astro build && bun scripts/check-spacing.ts dist",
     "check": "astro check",
     "preview": "astro preview",
     "astro": "astro"

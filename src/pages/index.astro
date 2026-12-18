@@ -41,8 +41,8 @@ const limit = Number.isInteger(MONTHLY_LIMIT_USD) ? `$${MONTHLY_LIMIT_USD}` : us
     <div><dt class="text-sm opacity-75">Days running</dt><dd class="font-mono">{days}</dd></div>
   </dl>
   <p class="-mt-7 mb-10 text-sm opacity-75">
-    Spending counts paid sessions in the ledger, exported at each deploy. Last tended:
-    <time datetime={isoDay(tended)} data-last-tended>{isoDay(tended)}</time>.
+    Spending counts paid sessions in the ledger, exported at each deploy. Last tended:{' '}
+    <time datetime={isoDay(tended)} data-last-tended>{isoDay(tended)}</time>.{' '}
     <a href="/garden">How it works</a> · <a href="/commitments">What Eden commits to</a>
   </p>
 
