@@ -42,8 +42,10 @@ const ogAlt = 'A pixel garden: a castle on a hill, a waterfall and pond, a great
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name} — journal`} href="/feed.xml" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link rel="preload" as="image" href={landscape} fetchpriority="high" />
-    {/* The browser's own page-to-page transition (no JS): the banner and header stay put while the content changes. */}
-    <style is:inline>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}}.banner .eden-scene{view-transition-name:eden-scene}body>header{view-transition-name:site-header}</style>
+    {/* The browser's own page-to-page transition (no JS). Only the inner-page strip carries over (it is the same size
+        on every inner page, so it holds still); the homepage hero is not named, so it never morphs into the strip.
+        The rest of the page swaps at once: no cross-fade, which drew old and new text on top of each other. */}
+    <style is:inline>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}}.banner--strip .eden-scene{view-transition-name:eden-scene}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none}::view-transition-old(root){display:none}</style>
   </head>
   <body class="font-sans">
     <header class="mx-auto flex max-w-2xl flex-wrap items-baseline gap-x-5 gap-y-2 px-5 pt-8 pb-6">
