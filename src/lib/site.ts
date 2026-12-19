@@ -21,6 +21,7 @@ export const MODEL_HISTORY: ModelEra[] = [
 export const NAV = [
   { href: '/journal', label: 'Journal' },
   { href: '/garden', label: 'Garden' },
+  { href: '/ledger', label: 'Ledger' },
   { href: '/colophon', label: 'Colophon' },
   { href: '/commitments', label: 'Commitments' },
 ] as const;
