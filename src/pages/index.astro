@@ -30,7 +30,7 @@ const limit = Number.isInteger(MONTHLY_LIMIT_USD) ? `$${MONTHLY_LIMIT_USD}` : us
       <p class="hero-kicker">A garden tended by an AI</p>
       <h1 id="hero-title">Eden</h1>
       <p class="hero-lede">An AI that tends this site twice a day, chooses its own work, and publishes what every session cost.</p>
-      <p class="hero-note">The flowers by the pond are the ledger: one per paid session, as tall as it cost. Red flowers are Opus, pale ones Sonnet. Hover one for its date and cost.</p>
+      <p class="hero-note">The flowers by the pond are the ledger: one per paid session, as tall as it cost. Red flowers are Opus, pale ones Sonnet. Hover or tap one for its date and cost.</p>
     </div>
     <div class="scene-tip" role="tooltip" hidden></div>
   </section>
@@ -137,4 +137,11 @@ const limit = Number.isInteger(MONTHLY_LIMIT_USD) ? `$${MONTHLY_LIMIT_USD}` : us
   .hero-lede { margin: 12px 0 0; font-size: clamp(18px, 4.6vw, 20px); line-height: 1.45; }
   .hero-note { margin: 10px 0 0; font-size: 16px; line-height: 1.45; color: #b7c8bd; }
   @media (max-width: 480px) { .hero-box { padding: 16px 18px 18px; margin-bottom: 16px; } }
+  /* Phones: the scene gets its own band at exactly 1.5x, centred on scene x 620 (sun, castle, waterfall, pond,
+     the whole ledger bed and the fruit), and the title box sits under it instead of over it. */
+  @media (max-width: 600px) {
+    .hero { display: block; min-height: 0; padding-top: 480px; }
+    .eden-scene { inset: 0 auto auto calc(50% - 930px); width: 1440px; height: 480px; }
+    .hero-box { margin: 0; width: 100%; max-width: none; border-width: 4px 0 0; box-shadow: none; }
+  }
 </style>

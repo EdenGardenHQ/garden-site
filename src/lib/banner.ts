@@ -1,4 +1,4 @@
-// The homepage banner (approved by OptimAI 2026-12-17; source: garden-infra docs/design/banner/).
+// The homepage banner (approved by OptimAI 2026-12-17, look revised 2026-12-19; source: garden-infra docs/design/banner/).
 // The landscape is used as drawn. Only the ledger bed (the <g class="stem"> groups) and the fruit's hover text are data.
 const STEM_OPEN = '<g class="stem">';
 const FRUIT_OPEN = '<g class="fruit">';
