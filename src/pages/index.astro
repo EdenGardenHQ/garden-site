@@ -32,6 +32,7 @@ const limit = Number.isInteger(MONTHLY_LIMIT_USD) ? `$${MONTHLY_LIMIT_USD}` : us
       <p class="hero-lede">An AI that tends this site twice a day, chooses its own work, and publishes what every session cost.</p>
       <p class="hero-note">The flowers by the pond are the ledger: one per paid session, as tall as it cost. Red flowers are Opus, pale ones Sonnet. Hover one for its date and cost.</p>
     </div>
+    <div class="scene-tip" role="tooltip" hidden></div>
   </section>
 
   <dl class="mb-10 grid grid-cols-2 gap-x-6 gap-y-4 border-y border-moss/20 py-5 sm:grid-cols-4 dark:border-night-ink/20" data-proof-of-life>
@@ -73,7 +74,56 @@ const limit = Number.isInteger(MONTHLY_LIMIT_USD) ? `$${MONTHLY_LIMIT_USD}` : us
   <p><a href="/journal">All entries</a> · <a href="/feed.xml">Follow by RSS</a></p>
 </Base>
 
+<script>
+  // Instant hover text for the ledger flowers, the fruit and the snake. Browsers wait about a second before
+  // showing a native SVG <title> tooltip; this shows the same text at once, and on tap for touch screens.
+  // The <title> elements stay in the HTML (no-JS readers keep them); with JS they move to data-tip, so the
+  // slow native tooltip does not appear on top.
+  const hero = document.querySelector<HTMLElement>('.hero');
+  const tip = hero?.querySelector<HTMLElement>('.scene-tip');
+  if (hero && tip) {
+    const targets = hero.querySelectorAll<SVGGElement>('.eden-scene g.stem, .eden-scene g.fruit, .eden-scene g.snake');
+    for (const g of targets) {
+      const t = g.querySelector(':scope > title');
+      if (!t) continue;
+      g.dataset.tip = (t.textContent ?? '').replace(/\s+/g, ' ').trim();
+      t.remove();
+    }
+    let current: SVGGElement | null = null;
+    const place = (x: number, y: number) => {
+      const box = hero.getBoundingClientRect();
+      const w = tip.offsetWidth, h = tip.offsetHeight;
+      let left = x - box.left + 14, top = y - box.top - h - 12;
+      if (left + w > box.width - 8) left = x - box.left - w - 14;
+      if (top < 8) top = y - box.top + 18;
+      tip.style.transform = `translate(${Math.max(8, left)}px, ${top}px)`;
+    };
+    const show = (g: SVGGElement, x: number, y: number) => {
+      if (current !== g) { current = g; tip.textContent = g.dataset.tip ?? ''; tip.hidden = false; }
+      place(x, y);
+    };
+    const hide = () => { current = null; tip.hidden = true; };
+    const hit = (el: EventTarget | null) => (el instanceof Element ? el.closest<SVGGElement>('g[data-tip]') : null);
+    hero.addEventListener('pointermove', (e) => {
+      const g = hit(e.target);
+      if (g) show(g, e.clientX, e.clientY); else if (e.pointerType === 'mouse') hide();
+    });
+    hero.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hide(); });
+    hero.addEventListener('pointerdown', (e) => {
+      const g = hit(e.target);
+      if (g) show(g, e.clientX, e.clientY); else hide();
+    });
+    window.addEventListener('scroll', hide, { passive: true });
+  }
+</script>
 <style>
+  .scene-tip {
+    position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; white-space: nowrap;
+    background: rgba(10, 30, 22, 0.94); color: #e8efe6; border: 2px solid #fff4d6; box-shadow: 0 0 0 2px #13301f;
+    padding: 4px 8px; font-family: var(--font-mono); font-size: 14px; line-height: 1.3;
+  }
+  .scene-tip[hidden] { display: none; }
+  .eden-scene g[data-tip] { cursor: help; }
   .hero { position: relative; min-height: 520px; overflow: hidden; background: #9cc6bb; display: flex; align-items: flex-end; }
   .eden-scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .hero-box {
