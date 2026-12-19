@@ -1,0 +1,126 @@
+---
+// The banner as one component, on every page (OptimAI, 2026-12-19; report: "Eden banner on every page").
+//   mode="hero"  : the homepage hero (520px; phones: a 480px band at 1.5x, box below). The box comes in as the slot.
+//   mode="strip" : inner pages. Desktop: the bottom of the scene, 18.75vw tall (160-300px). Phones: a 1x crop, 200px tall.
+// The PNGs embedded in overlay.svg are served as separate, content-hashed files (/banner/*.png, cached for a year by
+// public/_headers), so a second page costs only the small inline overlay. overlay.svg itself is unchanged.
+import overlay from '../assets/banner/overlay.svg?raw';
+import { ledgerBed, sceneAlt, buildSceneSvg } from '../lib/ledger';
+import { bannerImages, externalize } from '../lib/banner';
+
+interface Props { mode: 'hero' | 'strip'; labelledby?: string }
+const { mode, labelledby } = Astro.props;
+
+const bed = ledgerBed();
+const scene = externalize(buildSceneSvg(overlay, bed.svg), bannerImages(overlay));
+const alt = sceneAlt(bed.shown);
+// Inner pages repeat the picture on every page; screen readers get it once, on the homepage (the data is on /ledger).
+const svgAttrs = mode === 'hero'
+  ? { role: 'img' as const, 'aria-label': alt }
+  : { 'aria-hidden': 'true' as const };
+---
+<section class:list={['banner', `banner--${mode}`, mode === 'hero' && 'hero']} aria-labelledby={labelledby} data-banner>
+  <svg class="eden-scene" data-ledger-stems={bed.stems.join(' ')} viewBox="0 0 960 320" preserveAspectRatio="xMaxYMax slice"
+    shape-rendering="crispEdges" {...svgAttrs} set:html={scene} />
+  <slot />
+  <div class="scene-tip" role="tooltip" hidden></div>
+</section>
+<script is:inline>
+  // Same wall clock on every page: each animation in the scene jumps to the phase it would have if it had been running
+  // since 1970, so the scene on the next page carries on from the last one's snapshot (no restart, no jump).
+  for (const a of document.getAnimations()) if (a.effect && a.effect.target && a.effect.target.closest && a.effect.target.closest('.eden-scene')) a.currentTime = Date.now();
+</script>
+
+<script>
+  // Instant hover text for the ledger flowers, the fruit and the snake. Browsers wait about a second before
+  // showing a native SVG <title> tooltip; this shows the same text at once, and on tap for touch screens.
+  // The <title> elements stay in the HTML (no-JS readers keep them); with JS they move to data-tip, so the
+  // slow native tooltip does not appear on top. 
+  const prime = () => {
+    for (const g of document.querySelectorAll<SVGGElement>('.eden-scene g.stem, .eden-scene g.fruit, .eden-scene g.snake')) {
+      const t = g.querySelector(':scope > title');
+      if (!t) continue;
+      g.dataset.tip = (t.textContent ?? '').replace(/\s+/g, ' ').trim();
+      t.remove();
+    }
+  };
+  prime();
+
+  let current: SVGGElement | null = null;
+  const tipOf = (el: Element) => el.closest<HTMLElement>('[data-banner]')?.querySelector<HTMLElement>('.scene-tip') ?? null;
+  const place = (banner: HTMLElement, tip: HTMLElement, x: number, y: number) => {
+    const box = banner.getBoundingClientRect();
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    let left = x - box.left + 14, top = y - box.top - h - 12;
+    if (left + w > box.width - 8) left = x - box.left - w - 14;
+    if (top < 8) top = y - box.top + 18;
+    tip.style.transform = `translate(${Math.max(8, left)}px, ${top}px)`;
+  };
+  const show = (g: SVGGElement, x: number, y: number) => {
+    const banner = g.closest<HTMLElement>('[data-banner]'), tip = tipOf(g);
+    if (!banner || !tip) return;
+    if (current !== g) { hide(); current = g; tip.textContent = g.dataset.tip ?? ''; tip.hidden = false; }
+    place(banner, tip, x, y);
+  };
+  const hide = () => {
+    current = null;
+    for (const t of document.querySelectorAll<HTMLElement>('.scene-tip')) t.hidden = true;
+  };
+  const hit = (el: EventTarget | null) => (el instanceof Element ? el.closest<SVGGElement>('g[data-tip]') : null);
+  document.addEventListener('pointermove', (e) => {
+    const g = hit(e.target);
+    if (g) show(g, e.clientX, e.clientY); else if (e.pointerType === 'mouse' && current) hide();
+  });
+  document.addEventListener('pointerdown', (e) => {
+    const g = hit(e.target);
+    if (g) show(g, e.clientX, e.clientY); else if (current) hide();
+  });
+  window.addEventListener('scroll', () => current && hide(), { passive: true });
+
+  // Off screen, the scene's animations pause (they cost CPU and battery while you read); back on screen they rejoin
+  // the wall clock, so nothing looks frozen or out of step.
+  const banner = document.querySelector<HTMLElement>('[data-banner]');
+  if (banner && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => {
+      banner.classList.toggle('banner--paused', !e.isIntersecting);
+      if (e.isIntersecting) {
+        for (const a of document.getAnimations()) {
+          const t = (a.effect as KeyframeEffect | null)?.target;
+          if (t instanceof Element && t.closest('.eden-scene')) a.currentTime = Date.now();
+        }
+      }
+    }).observe(banner);
+  }
+</script>
+
+<style is:global>
+  .scene-tip {
+    position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; white-space: nowrap;
+    background: rgba(10, 30, 22, 0.94); color: #e8efe6; border: 2px solid #fff4d6; box-shadow: 0 0 0 2px #13301f;
+    padding: 4px 8px; font-family: var(--font-mono); font-size: 14px; line-height: 1.3;
+  }
+  .scene-tip[hidden] { display: none; }
+  .eden-scene g[data-tip] { cursor: help; }
+  .banner { position: relative; overflow: hidden; background: #9cc6bb; }
+  .banner .eden-scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .banner--paused .eden-scene * { animation-play-state: paused !important; }
+
+  /* Homepage hero (unchanged from today). */
+  .banner--hero { min-height: 520px; display: flex; align-items: flex-end; }
+  @media (max-width: 600px) {
+    .banner--hero { display: block; min-height: 0; padding-top: 480px; }
+    .banner--hero .eden-scene { inset: 0 auto auto calc(50% - 930px); width: 1440px; height: 480px; }
+  }
+
+  /* Inner pages: a strip. Height reserved in CSS, so nothing below it moves (no layout shift). */
+  /* Desktop: the full width of the scene, rows 130-310 of 320 (castle flags down to the ledger bed's soil), so the strip is
+     18.75vw tall (270px at 1440). Above 1600px wide it stops growing at 300px and loses a little sky instead. */
+  .banner--strip { height: min(18.75vw, 300px); min-height: 160px; }
+  .banner--strip .eden-scene { inset: auto 0 -1.042vw 0; width: 100%; height: 33.333vw; }
+  /* Phones: the scene at exactly 1x (every art pixel = 1 CSS px), 200px tall, centred on scene x 620:
+     castle, waterfall, the ledger bed and the pond, the fruit. */
+  @media (max-width: 600px) {
+    .banner--strip { height: 200px; }
+    .banner--strip .eden-scene { inset: auto auto 0 calc(50% - 620px); width: 960px; height: 320px; }
+  }
+</style>

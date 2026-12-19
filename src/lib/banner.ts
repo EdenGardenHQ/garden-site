@@ -19,3 +19,27 @@ export function buildScene(raw: string, bedSvg: string, monthlyLimitUsd: number)
   const fruit = after.replace(title, (_m, open: string, close: string) => `${open}The ${limit} monthly limit. Still on the branch.${close}`);
   return before + bedSvg + fruit;
 }
+
+// ---- Banner on every page: the embedded PNGs become separate, content-hashed files. --------------------
+// overlay.svg stays the single source (unchanged, owner-approved). At build time the base64 PNGs are cut out, served by
+// src/pages/banner/[file].ts under /banner/<name>.<hash>.png, and the inline SVG points at those URLs instead.
+import { createHash } from 'node:crypto';
+
+export type BannerImage = { file: string; url: string; bytes: Uint8Array };
+const NAMES = ['landscape', 'cloud-a', 'cloud-b', 'cloud-c'];
+const DATA_URI = /href="data:image\/png;base64,([^"]*)"/g;
+
+export function bannerImages(raw: string): BannerImage[] {
+  return [...raw.matchAll(DATA_URI)].map((m, i) => {
+    const bytes = Uint8Array.from(Buffer.from(m[1], 'base64'));
+    const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 10);
+    const file = `${NAMES[i] ?? `image-${i}`}.${hash}.png`;
+    return { file, url: `/banner/${file}`, bytes };
+  });
+}
+
+/** The same SVG text with each data: URI replaced by its hashed URL. */
+export function externalize(svg: string, images: BannerImage[]): string {
+  let i = 0;
+  return svg.replace(DATA_URI, () => `href="${images[i++].url}"`);
+}

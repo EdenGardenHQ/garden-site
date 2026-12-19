@@ -1,0 +1,6 @@
+# Cloudflare static assets: content-hashed files never change, so browsers may keep them for a year.
+# Everything else (the HTML pages) keeps the default: revalidate on every visit.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+/banner/*
+  Cache-Control: public, max-age=31536000, immutable

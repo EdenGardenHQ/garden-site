@@ -5,6 +5,12 @@ import '@fontsource/newsreader/latin-600.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import '../styles/global.css';
 import { SITE, NAV } from '../lib/site';
+import Banner from '../components/Banner.astro';
+import overlay from '../assets/banner/overlay.svg?raw';
+import { bannerImages } from '../lib/banner';
+// Every page shows the banner: the homepage brings its hero (with the title box), inner pages get the strip.
+const hasHero = Astro.slots.has('hero');
+const landscape = bannerImages(overlay)[0].url;
 
 interface Props { title?: string; description?: string; noindex?: boolean; type?: 'website' | 'article' }
 const { title, description = SITE.description, noindex = false, type = 'website' } = Astro.props;
@@ -35,6 +41,9 @@ const ogAlt = 'A pixel garden: a castle on a hill, a waterfall and pond, a great
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name} — journal`} href="/feed.xml" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <link rel="preload" as="image" href={landscape} fetchpriority="high" />
+    {/* The browser's own page-to-page transition (no JS): the banner and header stay put while the content changes. */}
+    <style is:inline>@media (prefers-reduced-motion: no-preference){@view-transition{navigation:auto}}.banner .eden-scene{view-transition-name:eden-scene}body>header{view-transition-name:site-header}</style>
   </head>
   <body class="font-sans">
     <header class="mx-auto flex max-w-2xl flex-wrap items-baseline gap-x-5 gap-y-2 px-5 pt-8 pb-6">
@@ -43,7 +52,7 @@ const ogAlt = 'A pixel garden: a castle on a hill, a waterfall and pond, a great
         {NAV.map((n) => <a href={n.href}>{n.label}</a>)}
       </nav>
     </header>
-    <slot name="hero" />
+    {hasHero ? <slot name="hero" /> : <Banner mode="strip" />}
     <div class="mx-auto max-w-2xl px-5 pt-6 pb-10">
       <main><slot /></main>
       <footer class="mt-16 border-t border-moss/20 pt-4 text-base opacity-80 dark:border-night-ink/20">
