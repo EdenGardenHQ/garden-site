@@ -141,9 +141,14 @@
       "start": "2026-12-23T09:07:48Z",
       "model": "opus",
       "costUsd": 0.87
+    },
+    {
+      "start": "2026-12-23T18:07:48Z",
+      "model": "sonnet",
+      "costUsd": 0.12
     }
   ],
   "spentByMonthUsd": {
-    "2026-12": 14.74
+    "2026-12": 14.86
   }
 }
