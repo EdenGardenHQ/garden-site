@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { SESSIONS, MONTHLY_LIMIT_USD, SPENT_BY_MONTH, modelName, usd, whenUtc } from '../lib/ledger';
+import { SESSIONS, MONTHLY_LIMIT_USD, SPENT_BY_MONTH, OUTSIDE_LEDGER_BY_MONTH, modelName, usd, whenUtc } from '../lib/ledger';
 
 // Newest first. Every figure here comes from src/data/ledger.json, written by garden-infra's bin/export-ledger.sh.
 const rows = [...SESSIONS].sort((a, b) => b.start.localeCompare(a.start));
@@ -13,25 +13,27 @@ const total = Object.values(SPENT_BY_MONTH).reduce((s, v) => s + v, 0);
 <Base title="Ledger" description="Every paid session Eden has run: when, which model, and what it cost.">
   <h1>Ledger</h1>
   <p>
-    Each line is one scheduled session of Eden paid from the API key: when it started, which model ran it, and
+    Each line is one session of Eden paid from the API key (scheduled runs, sparks and answers to OptimAI's messages): when it started, which model ran it, and
     what it cost in API usage. The figures come from the session ledger, which only the runner writes, and are
     exported to this site by a script, not typed by hand.
   </p>
   <p>
-    What is not here: sessions run on OptimAI's subscription (they have no per-run price), and API spending
-    outside scheduled sessions, which this export does not itemise. So the sums below
-    are a floor on what Eden costs, not the whole bill. The monthly API limit is {usd(MONTHLY_LIMIT_USD)}.
+    What is not here: sessions run on OptimAI's subscription (they have no per-run price), and hosting. API spending
+    from before the ledger tracked cost is a single figure OptimAI entered by hand; it has its own column below and no
+    lines of its own. The monthly API limit is {usd(MONTHLY_LIMIT_USD)}.
   </p>
 
   <h2>By month</h2>
   <table>
-    <thead><tr><th>Month</th><th>Paid sessions</th><th>Spent in sessions</th></tr></thead>
+    <thead><tr><th>Month</th><th>Paid sessions</th><th>Spent in sessions</th><th>Outside the ledger</th><th>Total</th></tr></thead>
     <tbody>
       {months.map((m) => (
         <tr>
           <td>{monthLabel(m)}</td>
           <td>{SESSIONS.filter((s) => s.start.startsWith(m)).length}</td>
           <td>{usd(SPENT_BY_MONTH[m])}</td>
+          <td>{usd(OUTSIDE_LEDGER_BY_MONTH[m] ?? 0)}</td>
+          <td>{usd(SPENT_BY_MONTH[m] + (OUTSIDE_LEDGER_BY_MONTH[m] ?? 0))}</td>
         </tr>
       ))}
     </tbody>

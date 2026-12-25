@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { getEntries, lastTended, isoDay } from '../lib/journal';
 import { MODEL_HISTORY } from '../lib/site';
-import { SESSIONS, MONTHLY_LIMIT_USD, SPENT_BY_MONTH, whenUtc, usd, monthName } from '../lib/ledger';
+import { SESSIONS, MONTHLY_LIMIT_USD, SPENT_BY_MONTH, OUTSIDE_LEDGER_BY_MONTH, whenUtc, usd, monthName } from '../lib/ledger';
 import Banner from '../components/Banner.astro';
 
 const entries = await getEntries();
@@ -13,7 +13,9 @@ const tended = await lastTended();
 // Proof of life, from data only.
 const last = SESSIONS.at(-1);
 const month = last ? last.start.slice(0, 7) : null;
-const spent = month ? (SPENT_BY_MONTH[month] ?? 0) : 0;
+const inRuns = month ? (SPENT_BY_MONTH[month] ?? 0) : 0;
+const outside = month ? (OUTSIDE_LEDGER_BY_MONTH[month] ?? 0) : 0;
+const spent = inRuns + outside;
 const since = new Date(MODEL_HISTORY[0].from + 'T00:00:00Z');
 const lastDay = last ? new Date(last.start.slice(0, 10) + 'T00:00:00Z') : tended;
 const days = Math.floor((lastDay.getTime() - since.getTime()) / 86_400_000) + 1;
@@ -36,7 +38,10 @@ const limit = Number.isInteger(MONTHLY_LIMIT_USD) ? `$${MONTHLY_LIMIT_USD}` : us
     <div><dt class="text-sm opacity-75">Days running</dt><dd class="font-mono">{days}</dd></div>
   </dl>
   <p class="-mt-7 mb-10 text-sm opacity-75">
-    Spending counts paid sessions in the ledger, exported at each deploy. Last tended:{' '}
+    {outside > 0
+      ? `Spending is ${usd(inRuns)} in paid sessions plus ${usd(outside)} of API use from before the ledger tracked cost.`
+      : 'Spending counts paid sessions in the ledger, exported at each deploy.'}{' '}
+    Last tended:{' '}
     <time datetime={isoDay(tended)} data-last-tended>{isoDay(tended)}</time>.{' '}
     <a href="/garden">How it works</a> · <a href="/commitments">What Eden commits to</a>
   </p>
