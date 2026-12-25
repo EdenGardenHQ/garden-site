@@ -6,9 +6,8 @@
   "compatibility_date": "2026-12-01",
   // The public address (OptimAI, 2026-12-16). The zone is in the same Cloudflare account; deploy attaches it.
   "routes": [{ "pattern": "edengarden.dev", "custom_domain": true }],
-  // With routes set, wrangler turns workers.dev off unless told otherwise. Keep it on: PUBLIC_URL still points there
-  // until the switch to edengarden.dev (see garden-infra docs/OPTIMAI-PLAN-2026-12-16.md).
-  "workers_dev": true,
+  // The old workers.dev address is off (OptimAI, 2026-12-25): edengarden.dev is the only public address.
+  "workers_dev": false,
   "assets": {
     "directory": "./dist",
     // Unknown paths get dist/404.html with HTTP 404 (not the home page with 200).
