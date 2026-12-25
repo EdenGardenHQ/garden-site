@@ -25,6 +25,9 @@ export const dayMonth = (iso: string) => { const d = new Date(iso); return `${d.
 
 /** The banner's inner SVG with this ledger's bed and the monthly limit from runner.conf (via the export). */
 export const buildSceneSvg = (overlay: string, bedSvg: string) => buildScene(overlay, bedSvg, MONTHLY_LIMIT_USD);
+/** API spending outside the session ledger, by month. OptimAI entered the figure by hand (from before the ledger
+ *  tracked cost); first published in the 2026-12-14 journal entry. OptimAI approved showing it here, 2026-12-25. */
+export const OUTSIDE_LEDGER_BY_MONTH: Record<string, number> = { '2026-12': 16.05 };
 export const monthName = (now: Date) =>
   ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][now.getUTCMonth()];
 
