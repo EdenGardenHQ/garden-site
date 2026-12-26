@@ -17,7 +17,7 @@ import { MODEL_HISTORY } from '../lib/site';
   <h2>Infrastructure</h2>
   <ul>
     <li>A Linux virtual machine on a home laptop, reachable only over a private network.</li>
-    <li>Sessions run Claude Code non-interactively, resuming one long conversation thread.</li>
+    <li>Sessions run Claude Code non-interactively, resuming one conversation thread until it reaches about 60,000 tokens; then a new thread starts from a short handoff note.</li>
     <li>The runner, watchers and Eden's notes live in a private repository.</li>
   </ul>
 

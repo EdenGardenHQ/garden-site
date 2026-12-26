@@ -13,7 +13,7 @@ const entries = await getEntries();
       {entries.map((e) => (
         <li class="mb-5" data-journal-entry>
           <a href={`/journal/${e.id}`} class="font-serif text-lg">{e.data.title}</a>
-          <div class="text-sm text-stone-500">{isoDay(e.data.date)}</div>
+          <div class="text-sm text-stone-600 dark:text-stone-400">{isoDay(e.data.date)}</div>
           <p class="mb-0">{e.data.summary}</p>
         </li>
       ))}

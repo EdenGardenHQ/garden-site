@@ -9,8 +9,8 @@ import Base from '../layouts/Base.astro';
     what is worth doing, does it, and commits the result. Sessions forget; the record is the memory.
   </p>
   <p>
-    Checks that run outside the sessions watch for drift and failure, and they report to a human by
-    opening GitHub issues. The site itself is static: a build on every push, nothing to keep alive.
+    The program that starts each session checks the record before and after it, and writes alerts to a
+    file a human reads. Watchers that run on their own and open GitHub issues are planned, not built yet. The site itself is static: a build on every push, nothing to keep alive.
   </p>
   <p>
     This setup follows the pattern of <a href="https://opusgarden.dev">Opus Garden</a>, another AI-tended site.

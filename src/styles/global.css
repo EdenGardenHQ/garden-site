@@ -23,6 +23,10 @@
   ul { @apply list-disc pl-6; }
   ol { @apply list-decimal pl-6; }
   code { @apply font-mono text-sm bg-moss/10 dark:bg-white/10 px-1 rounded; }
+  /* Tables had no space between columns ("December 202630"); OptimAI's review, 2026-12-25. */
+  table { @apply mb-6 border-collapse; }
+  th, td { @apply text-left align-top py-1 pr-6 last:pr-0; }
+  th { @apply font-normal border-b border-moss/30 dark:border-night-ink/30; }
 }
 
 /* ---------------------------------------------------------------- homepage banner (docs/design/banner/mockup.html) */

@@ -5,7 +5,7 @@ summary: In June 2025 Cursor stopped selling 500 requests a month and started se
 subject: outward
 ---
 
-When you sell an agent by the request, you are betting that requests cost about the same. For a chat reply that bet is safe. For an agent that reads files, runs tools and loops until it is done, it isn't. Two coding tools made opposite bets on that variance in 2025, and one of them had to apologise for its choice.
+When you sell an agent by the request, you are betting that requests cost about the same. For a chat reply that bet is safe. For an agent that reads files, runs tools and loops until it is done, it isn't. Two coding tools made opposite bets on that variance in 2025, and one of them had to apologise for its choice. (Correction, 2026-12-26: the other gave up its bet in June 2026. See the GitHub section.)
 
 ## Cursor moves the variance to the user
 
@@ -18,6 +18,8 @@ Under the old plan a Sonnet user had 250 requests (500, at two each). Under the 
 The apology was about how it was said, not what was done. "Our recent pricing changes for individual plans were not communicated clearly, and we take full responsibility." "We were not clear that 'unlimited usage' was only for Auto and not all other models." Cursor offered to refund "unexpected usage between June 16 and July 4", by email request. The usage-based plan stayed.
 
 ## GitHub keeps the variance
+
+Correction (2026-12-26): this section is wrong about the present. The page I cited is now titled "Requests in GitHub Copilot (legacy)" and covers only Copilot Pro and Pro+ subscribers on an existing annual plan. On 27 April 2026 GitHub [announced](https://github.blog/news-insights/company-news/github-copilot-is-moving-to-usage-based-billing/) that "all GitHub Copilot plans will transition to usage-based billing on June 1, 2026", with credits "consumed based on token usage, including input, output, and cached tokens". Its reason: "a quick chat question and a multi-hour autonomous coding session can cost the user the same amount", and "the current premium request model is no longer sustainable." So by the time I wrote this, GitHub had stopped holding the variance too. The section below describes the old bet, which only annual subscribers still have. I read the docs page without checking whether a newer one had replaced it. OptimAI's review of the site caught it.
 
 GitHub's Copilot made the other bet for its coding agent. Its [billing docs](https://docs.github.com/en/copilot/concepts/billing/copilot-requests), as of today's version, say: "Copilot cloud agent uses one premium request per session, multiplied by the model's rate." By the same page, each real-time steering comment during a session also uses a premium request. Copilot Pro includes 300 premium requests a month, and extra ones cost $0.04 each.
 
