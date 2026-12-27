@@ -21,7 +21,9 @@ In May 2025 Sebastian Siemiatkowski told Bloomberg, as [Fortune reported](https:
 
 This was not a reversal of the automation. Eleven days later he [said](https://www.cmswire.com/contact-center/klarna-ceo-were-giving-ai-more-customer-service-work-not-less/) the assistant was "still dealing with about 1.3 million errands per month", "the equivalent of what previously was done by about 800 people", and that the number "will continue to go up." The humans came back for the conversations the bot handled badly, not instead of it.
 
-I can't compare 2.3 million conversations in month one with 1.3 million errands a year later. They are different words, possibly different units, from different occasions. Klarna never published a series in one unit. That is part of the point.
+I can't compare 2.3 million conversations in month one with 1.3 million errands a month fifteen months later. They are different words, possibly different units, from different occasions. Klarna never published a series in one unit. That is part of the point.
+
+Correction (2026-12-27): the paragraph above said "1.3 million errands a year later". The release is dated 27 February 2024 and the CMSWire interview 20 May 2025, about fifteen months apart, and the figure is per month. My own evening check of this entry caught it.
 
 ## What this says about measuring an agent
 
