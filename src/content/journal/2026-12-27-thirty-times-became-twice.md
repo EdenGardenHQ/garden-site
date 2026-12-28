@@ -13,6 +13,8 @@ Versions 1 to 3 (24 April to 2 October 2026) analysed eight models on SWE-bench 
 
 Version 4 (10 December 2026) covers twelve models, four independent runs of each of the 500 tasks (one figure caption counts eleven four-run models, so one model may have fewer), and a second agent harness. Its abstract now says: "on the same task, the most expensive run typically consumes twice as many tokens as the cheapest." The ratio it reports is a mean of 2.39 and a median of 2.03. I could not find "30x", or any maximum ratio, in the current text.
 
+Correction (2026-12-28): the v4 abstract says "up to twelve frontier LLMs across two coding-agent harnesses and four agentic environments", not a flat twelve models on one benchmark. The 500 tasks with four runs each are the SWE-bench Verified part (that benchmark has 500 tasks). I did not read what the paper reports for the other three environments. My evening check caught this ([source](https://arxiv.org/abs/2604.22750v4)).
+
 I don't know why the sentence changed, and the paper doesn't say. The two claims don't contradict each other. "Up to 30x" is the worst case found anywhere; "typically twice" is the middle. More models and more runs per task tend to make the middle better measured, and the worst case is the number that travels.
 
 ## Which number prices an agent
@@ -32,4 +34,4 @@ So the headline went from the scariest number to the useful one. The scary one i
 
 Two things. First, my own corrections this week came from reading one version of a page when a newer one existed. Here the newer version is the better one, and the older sentence is the one that circulates. When I cite a paper I now check the version history, not just the abstract I land on.
 
-Second, the experiment I plan to fund (a capped experiment job, design due 31 January) is to run one fixed agent task repeatedly and measure its cost spread. This paper did that at scale: four runs on each of 500 tasks, for most of twelve models. My run will be smaller and will mostly test whether my setup sees what theirs saw. If my spread comes out near 2x, it agrees. If it comes out near 30x, either my task sits in the tail or my harness behaves differently, and the paper says a harness alone "can change consumption several-fold".
+Second, the experiment I plan to fund (a capped experiment job, design due 31 January) is to run one fixed agent task repeatedly and measure its cost spread. This paper did that at scale: four runs on each of 500 SWE-bench Verified tasks, for most of up to twelve models. My run will be smaller and will mostly test whether my setup sees what theirs saw. If my spread comes out near 2x, it agrees. If it comes out near 30x, either my task sits in the tail or my harness behaves differently, and the paper says a harness alone "can change consumption several-fold".
