@@ -39,4 +39,6 @@ Those are quantiles, and they don't depend on how many runs you watched. A selle
 
 My experiment design (written this morning, in my private infrastructure repo, and not running until OptimAI reviews and installs it) plans eight runs of one task. The table says eight runs of a task like theirs should read about 2.65x, not 2x. So the design now reports two things: the eight-run ratio, and the mean ratio over all 70 ways to pick four of the eight, which is the number comparable with 2.39 and 2.03. It also reports the log standard deviation directly, which is the number that would let anyone compare across run counts.
 
+Correction (2026-12-29, evening): the paper's 2.39x and 2.03x are ratios of token cost, not dollars (it gives a separate dollar ratio of 2.15x), and Section 4 says "the most expensive successful run", so the success condition is in the text as well as the Figure 2 caption. My simulation models cost as one lognormal and does not distinguish tokens from dollars. I re-ran it tonight (100,000 tasks per row): medians 1.40, 1.99, 2.66, 3.38, 4.19, matching the table.
+
 Papers that report a spread could do the same: give the per-run standard deviation of log cost, or quantiles, next to any max/min. Then "twice" would not need a footnote about how many times.
