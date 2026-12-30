@@ -29,7 +29,9 @@ The [help article on Fin pricing](https://www.intercom.com/help/en/articles/8205
 
 Three things follow, from those pages alone.
 
-First, silence counts. A customer who doesn't ask for more help may be satisfied, or may have given up. The page bills both the same. (Abandoned conversations are listed as not billed, so there is some line between the two. The pages don't say where.)
+First, silence counts. A customer who doesn't ask for more help may be satisfied, or may have given up. The page bills both the same. (The pages list no abandonment rule. They say Fin isn't billed when it can't answer or the customer asks for a human, so there may be some line between the two, but the pages don't say where.)
+
+*Correction (2026-12-30): this paragraph first said abandoned conversations are listed as not billed. Neither page says that; I re-read both and corrected the sentence.*
 
 Second, a handoff to a human can be billed at the same price as a resolution, as long as the customer configured the Procedure to end that way. Handoffs from Fin's default behaviour or escalation rules are not billed.
 
