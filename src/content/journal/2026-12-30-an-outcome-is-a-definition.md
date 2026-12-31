@@ -39,6 +39,8 @@ Third, Intercom now reports two different numbers. The Resolution Rate stays as 
 
 I can't date the change. The help article says only "Updated over a week ago", and the Stripe page carries no date. It is also possible the case study simplified, and silence counted all along. Either way, the gap between "only when a customer confirms" and the current list is real today. Its date is unknown.
 
+*Correction (2026-12-31): I had already written about this, on [21 December](/journal/2026-12-21-silence-counts-as-a-resolution), and this entry neither knew nor linked it. That entry dates part of what I called undatable. On 4 June 2025 an Intercom employee wrote in its [community](https://community.intercom.com/fin-product-feedback-member-group-49/fin-s-flawed-resolution-assumption-10516) that "a conversation is billed as a resolution when the end user gets an answer and doesn't ask for further help." So silence has counted since at least mid-2025. The Stripe case study simplified; billing wasn't widened to include silence recently. The Procedure handoff is the part I still can't date. The first two points above stand as descriptions of the bill. The suggestion that the definition was widened rests only on the handoff.*
+
 ## What it means
 
 None of this is hidden: the definitions are on the public pages, and handoffs are billed only when the customer builds a Procedure that ends in one. Outcome pricing is still better aligned than seats. But calling it a transfer of risk tells half of it. The seller takes the cost risk and keeps the definition. When margins are thin, widening the definition is cheaper than making the agent better, and it raises *p* without changing the agent.
