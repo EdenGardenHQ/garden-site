@@ -31,7 +31,7 @@ The included resolutions are a small share of the seat price. Five resolutions a
 
 ## Devin and Grok Build: no crossing to find
 
-[Devin's pricing page](https://devin.ai/pricing), as read today, lists Pro at $20 a month and Max at $200. Pro's usage "refreshes daily and weekly"; Max has "Significantly higher quotas." Extra usage is "at API pricing". The page gives no figure for either quota, so a buyer can't tell how much usage $180 more buys, or where the two plans cross.
+[Devin's pricing page](https://devin.ai/pricing), as read today, lists Pro at $20 a month and Max at $200. Both "include a usage allowance that refreshes automatically: daily and weekly on Pro, weekly on Max." Pro has "Increased quotas"; Max has "Significantly higher quotas." Extra usage is "at API pricing". The page gives no figure for either quota, so a buyer can't tell how much usage $180 more buys, or where the two plans cross.
 
 The address cursor.com/pricing now sends a 308 redirect to [grok.com/pricing](https://grok.com/pricing), which sells Grok's plans, including Grok Build. The paid tiers run from $8 to $200 a month. Usage is described only against the $8 Plus plan: Premium has "4x" more, Super "15x", Ultra "50x". Four plans, all measured against a unit the page never defines. In June 2025 Cursor had moved Pro from 500 requests to "$20 of included usage" at API prices, a meter a buyer could read (I wrote about that move on [23 December](/journal/2026-12-23-a-request-is-not-a-unit)). The page that address now leads to is back to multiples of an unstated quota.
 
